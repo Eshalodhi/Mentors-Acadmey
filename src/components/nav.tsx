@@ -9,122 +9,77 @@ const Navbar = () => {
   const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
   return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
+    <nav className="bg-white dark:bg-gray-900 shadow-sm sticky top-0 z-50 transition-colors duration-300">
+      
       <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo as Link */}
+
+        {/* Logo */}
         <Link
           href="/"
-          className="text-2xl font-bold text-black hover:text-blue-900 transition"
+          className="text-2xl font-bold text-gray-800 dark:text-white hover:text-indigo-500 transition"
         >
-          <span className="text-blue-900">MENTORS </span>ACADEMY
+          <span className="text-indigo-500">MENTORS </span>ACADEMY
         </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center space-x-6 text-black font-medium">
+        <ul className="hidden md:flex items-center space-x-6 text-gray-800 dark:text-gray-300 font-medium">
+          
           <li>
-            <Link href="/" className="hover:text-blue-950 transition">
+            <Link href="/" className="hover:text-indigo-500 transition">
               Home
             </Link>
           </li>
+
           <li>
-            <Link
-              href="/courses"
-              className="hover:text-blue-950 transition-colors duration-200"
-            >
+            <Link href="/courses" className="hover:text-indigo-500 transition">
               Courses
             </Link>
           </li>
-          {/* <li>
-            <Link href="/services" className="hover:text-blue-950 transition">
-              Services
-            </Link>
-          </li> */}
+
           <li>
-            <Link href="/about" className="hover:text-blue-950 transition">
+            <Link href="/about" className="hover:text-indigo-500 transition">
               About
             </Link>
           </li>
+
           <li>
-            <Link href="/contact" className="hover:text-blue-950 transition">
-              Contact Us
+            <Link href="/contact" className="hover:text-indigo-500 transition">
+              Contact
             </Link>
           </li>
+
           <li>
-            <Link href="/register-now" className="hover:text-blue-950 transition">
+            <Link href="/register-now" className="hover:text-indigo-500 transition">
               Register
             </Link>
           </li>
         </ul>
 
-        {/* Mobile Hamburger Icon */}
+        {/* Mobile Hamburger */}
         <div className="md:hidden">
           <button
             onClick={toggleMobileMenu}
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            className="focus:outline-none"
+            className="text-gray-800 dark:text-white"
           >
             {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Items with Animation */}
+      {/* Mobile Menu */}
       <div
-        className={`md:hidden bg-white shadow-sm px-4 transition-all duration-300 ease-in-out overflow-hidden ${
+        className={`md:hidden bg-white dark:bg-gray-900 px-4 transition-all duration-300 overflow-hidden ${
           mobileMenuOpen ? "max-h-screen pb-4" : "max-h-0"
         }`}
       >
-        <ul className="space-y-4 text-black font-medium pt-2">
-          <li>
-            <Link href="/" onClick={toggleMobileMenu} className="block py-2">
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/courses"
-              onClick={toggleMobileMenu}
-              className="block py-2"
-            >
-              Courses
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/services"
-              onClick={toggleMobileMenu}
-              className="block py-2"
-            >
-              Services
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/about"
-              onClick={toggleMobileMenu}
-              className="block py-2"
-            >
-              About
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/register-now"
-              onClick={toggleMobileMenu}
-              className="block py-2"
-            >
-              Register
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/contact"
-              onClick={toggleMobileMenu}
-              className="block py-2"
-            >
-              Contact
-            </Link>
-          </li>
+        <ul className="space-y-4 text-gray-800 dark:text-gray-300 font-medium pt-2">
+
+          <li><Link href="/" onClick={toggleMobileMenu}>Home</Link></li>
+          <li><Link href="/courses" onClick={toggleMobileMenu}>Courses</Link></li>
+          <li><Link href="/about" onClick={toggleMobileMenu}>About</Link></li>
+          <li><Link href="/contact" onClick={toggleMobileMenu}>Contact</Link></li>
+          <li><Link href="/register-now" onClick={toggleMobileMenu}>Register</Link></li>
+
         </ul>
       </div>
     </nav>

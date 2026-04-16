@@ -258,7 +258,7 @@ export default function FacultyPage() {
             ) : (
               <div className="text-center py-20">
                 <p className="text-xl text-gray-500 dark:text-gray-400">
-                  No faculty found matching <span className="font-medium">"{searchQuery}"</span>
+                  No faculty found matching <span className="font-medium">&quot;{searchQuery}&quot;</span>
                 </p>
               </div>
             )}

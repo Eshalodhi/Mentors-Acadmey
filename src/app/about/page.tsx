@@ -204,7 +204,9 @@ export default function AboutUs() {
                     ))}
                   </div>
                   <FaQuoteLeft className="w-8 h-8 text-indigo-500 mb-4" />
-                  <p className="italic text-gray-600 dark:text-gray-300 mb-6">"{t.message}"</p>
+                  <p className="italic text-gray-600 dark:text-gray-300 mb-6">
+  &quot;{t.message}&quot;
+</p>
                   <p className="font-semibold">{t.name}</p>
                   <p className="text-sm text-indigo-600">{t.role}</p>
                 </motion.div>
